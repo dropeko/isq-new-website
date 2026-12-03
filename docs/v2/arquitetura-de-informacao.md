@@ -1,0 +1,233 @@
+# Arquitetura de informação e jornada — site novo ISQ Brasil
+
+> Data: 26/11/2026, atualizado em 03/12/2026. Status: **rodada 1 decidida** (eixos, megamenu, URLs, rascunho das linhas, busca de serviços); home e blog em discussão na rodada 2.
+> Contexto: [paradigma-e-transicao.md](./paradigma-e-transicao.md) · [estudo-mapas.md](./estudo-mapas.md).
+
+**Objetivo:** que os serviços e as soluções do ISQ fiquem **à mostra** e com **acesso fácil**, comparando como os sites de referência organizam suas páginas e escolhendo a melhor jornada para o contexto do ISQ Brasil.
+
+---
+
+## 1. Método
+
+Para cada site, um rastreador educado (uma requisição por vez, pausa de 1,5 a 5 s, respeitando `robots.txt`) leu:
+
+- o **sitemap** (quantas páginas existem e quão profundas são as URLs);
+- a **home**, separando os links do cabeçalho (menu), do corpo e do rodapé;
+- todas as páginas a **um clique** da home — o que basta para saber tudo o que está a **dois cliques**;
+- o **status HTTP** e o **H1** de cada página lida.
+
+Foram 351 requisições no total, em 26/11/2026. No isqbrasil.com.br, para não repetir o bloqueio por IP visto em 25/11, lemos só 8 páginas (com 5 s de pausa) e reaproveitamos o levantamento da story 1023 (352 URLs). A Hollyland ficou de fora: é uma página única de produto, sem árvore de navegação.
+
+**Limites:** medimos a estrutura dos links, não o desenho visual nem o comportamento de *hover*; "cliques" conta navegações (abrir o megamenu não conta como clique).
+
+## 2. Comparação
+
+| Site | Páginas (sitemap) | Eixos de entrada | Itens no menu principal | Serviços visíveis no menu | Cliques até um serviço | URL espelha a navegação | Setor ↔ serviço | Páginas de 1º nível com H1 | Problemas encontrados |
+|---|---|---|---|---|---|---|---|---|---|
+| **ISQ Brasil (atual)** | 352 | Serviços (4 linhas) + Soluções (11 setores) | 8 | Não (só as linhas) | 2 | Não (serviços soltos na raiz: `/tofd`) | **Não — setores são becos sem saída** | **0 de 8** | `/pagina-exemplo` no ar, link trocado, texto trocado, erros de digitação em URLs |
+| **Grupo ISQ** | 621 | Solutions (16 setores) + Services (8 linhas) + "find the right service" | 6 | Não (só as linhas) | 2 | Parcial (`/service/x`, sem a linha) | Não medido | 49 de 60 | Linha "Training" sem nenhum serviço; "Verification" repete "Inspection"; linha COVID-19 ainda no ar; resposta média 4,5 s |
+| **Priner** | 585 | Linhas de serviço (6); setor só em banners | 7 (+ 7 utilitários) | **Sim (39)** | **1** | **Sim** (`/linha/serviço`) | Fraco | 51 de 56 | Lista de serviços duplicada no HTML; barra utilitária carregada |
+| **Axess** | 364 | **Capacidades (7) + Setores com subsetores** + "Your industry" na home | 4 grupos | **Sim (~40)** | **1** | **Sim** | **Sim** | **74 de 74** | Nenhum relevante |
+| **Kot Engenharia** | 180 | Institucional; serviços só na home | 9 (lista plana) | Não | — (cards de serviço **sem página**) | Não | Não (setores numa página só) | 8 de 15 (home sem H1) | Serviços não navegáveis |
+| **HRD Engenharia** | 21 | 4 serviços-marca por ciclo de vida do ativo | 6 | **Sim (4, com frase de uma linha)** | **1** | Sim (`/vision`) | Não (setor só nos cases) | **16 de 16** | Não escala para muitos serviços |
+| **GMAC Engenharia** | 37 | 3 tipos de ensaio | 6 + menu "mais" | Parcial | 1 | **Não** (`/cópia-cópia-cópia-1-1`) | Não | 8 de 13 | **Rótulo ≠ destino** ("LGPD" → `/cópia-inspeção-de-equipamentos-9`) |
+| **Lando Norris** | — | Conteúdo pessoal (On Track, Off Track, Calendário, Loja) | 5 | — | — | — | — | — | Referência de experiência, não de estrutura |
+
+### O que separa os melhores
+1. **Os serviços aparecem no próprio megamenu** (Axess, Priner, HRD): um clique da home até qualquer serviço. No ISQ atual e no Grupo ISQ, o menu mostra só as linhas, e o serviço fica a dois cliques.
+2. **Dois eixos cruzados** (Axess): "o que fazemos" (capacidades) **e** "para quem" (setores com subsetores), com páginas de setor que levam aos serviços. É exatamente o *one-stop shop* que o tech lead pediu. No ISQ atual o eixo setor existe, mas não leva a lugar nenhum.
+3. **A URL espelha o menu** (Axess, Priner): `/inspecao/tanques-de-armazenamento`. Ajuda o visitante a se localizar, ajuda o SEO e facilita a manutenção.
+4. **Higiene básica:** H1 em toda página, nenhum link para página de exemplo, rótulo = destino. Axess e HRD acertam 100%; GMAC e o ISQ atual falham.
+5. **Uma frase por item no menu** (HRD): ajuda quem não conhece o nome técnico do serviço a escolher sem abrir páginas.
+
+## 3. Diagnóstico do isqbrasil.com.br atual
+
+- **Serviços:** 4 linhas no megamenu (Engenharia e Consultoria; Inovação e P&D; Inspeções e Testes; Normas Regulamentadoras). As páginas das linhas listam **41 serviços**, mas o site anuncia "60+". A distribuição é desigual: 22, 2, 12 e 5.
+- **URLs planas:** todos os serviços ficam na raiz (`/phased-array`, `/tofd`, `/gestao-nr12`), então o endereço não diz a que linha o serviço pertence.
+- **Soluções (setores) sem saída:** `/solucoes` não linka nenhum conteúdo, e `/solucoes/petroleo-e-gas` linka só "Política de privacidade", que aponta para **`/pagina-exemplo`** (a página de exemplo do WordPress).
+- **Erros de conteúdo:** o card "Estudos de confiabilidade" leva à página de Ensaios Não Destrutivos; a descrição de "Análises CFD" é o texto de Escaneamento 3D; há erros de digitação nas URLs (`/servicos/inspescoes-e-testes`, `/machine-learning-e-bid-data`).
+- **SEO:** nenhuma das 8 páginas lidas tem H1 (no site inteiro, 246 de 344 não têm).
+
+## 4. Princípios para a nova árvore
+
+1. **Todo serviço a um clique da home** (pelo megamenu) e **qualquer página a no máximo três**.
+2. **Dois eixos cruzados:** *Serviços* (o que fazemos) e *Setores* (para quem). Toda página de setor lista os serviços que se aplicam a ela; toda página de serviço lista os setores que atende e os serviços relacionados.
+3. **A URL espelha a navegação:** `/servicos/<linha>/<serviço>`, `/setores/<setor>`.
+4. **A página de serviço é a página de entrada principal.** A maior parte das visitas chega pelo Google direto nela, então ela precisa se sustentar sozinha: o que é, quando é exigido (norma), o que se entrega, setores atendidos, unidade que atende, casos, perguntas frequentes e o CTA "Solicitar orçamento deste serviço", com o contato já roteado.
+5. **Uma frase de uma linha** sob cada linha de serviço no megamenu.
+6. **Um caminho para quem não sabe o nome do serviço:** "Encontrar um serviço" (busca com filtros por setor, ativo e norma) e o mapa de soluções.
+7. **Prova a um clique:** números com fonte, clientes, acreditações e unidades na home e em "O ISQ".
+8. **Higiene obrigatória:** H1 único por página, rótulo igual ao destino, nada de páginas de teste públicas, redirecionamento 301 de todo endereço antigo.
+
+## 5. Proposta de mapa do site
+
+> A taxonomia de serviços abaixo é uma **proposta de trabalho** montada a partir dos 41 serviços publicados hoje e das linhas do Grupo ISQ. A taxonomia canônica é decisão de produto e do ISQ.
+
+```mermaid
+flowchart TB
+  HOME["Home<br/>Delivering trust"]
+
+  subgraph UTIL["Faixa utilitária"]
+    U1["Trabalhe conosco ↗"]
+    U2["Ouvidoria ↗"]
+    U3["PT · EN · ES"]
+  end
+
+  subgraph SERV["Serviços"]
+    S0["Todos os serviços<br/>+ Encontrar um serviço"]
+    S1["Inspeção"]
+    S2["Ensaios<br/>(END e laboratório)"]
+    S3["Engenharia e integridade"]
+    S4["Conformidade normativa (NR)"]
+    S5["Inovação e tecnologia"]
+    S6["Formação · ISQ Academy"]
+    SX["Página do serviço<br/>/servicos/linha/serviço"]
+  end
+
+  subgraph SET["Setores"]
+    T0["Todos os setores<br/>+ mapa de soluções"]
+    T1["Setor<br/>/setores/setor"]
+  end
+
+  subgraph ISQ["O ISQ"]
+    I1["Quem somos"]
+    I2["Unidades<br/>(mapa de presença)"]
+    I3["Acreditações e laboratórios"]
+    I4["Grupo ISQ no mundo"]
+    I5["Sustentabilidade"]
+    I6["Governança e transparência"]
+  end
+
+  subgraph INS["Insights"]
+    N1["Artigos técnicos"]
+    N2["Notícias"]
+    N3["Casos e projetos"]
+  end
+
+  CTA["Fale com um especialista<br/>/contato (roteado por serviço e unidade)"]
+
+  HOME --> SERV & SET & ISQ & INS
+  HOME -.-> UTIL
+  S0 --> S1 & S2 & S3 & S4 & S5 & S6
+  S1 & S2 & S3 & S4 & S5 --> SX
+  T0 --> T1
+  T1 <-->|serviços do setor| SX
+  SX -->|unidade que atende| I2
+  N3 <-->|caso ligado ao serviço| SX
+  SX --> CTA
+  T1 --> CTA
+  I2 --> CTA
+  HOME --> CTA
+```
+
+### Árvore e URLs
+
+| Seção | URL | Conteúdo |
+|---|---|---|
+| Home | `/` | "Delivering trust", faixa de números, dupla entrada (serviços e setores), prova (clientes, acreditações), mapa de presença, CTA |
+| Serviços | `/servicos` | Índice por linha + "Encontrar um serviço" (busca e filtros) |
+| Linha de serviço | `/servicos/<linha>` | Frase da linha, lista dos serviços, setores mais atendidos, casos |
+| Serviço | `/servicos/<linha>/<serviço>` | Página de entrada principal (ver princípio 4) |
+| Setores | `/setores` | Índice + mapa de soluções |
+| Setor | `/setores/<setor>` | Desafios do setor, serviços aplicáveis, casos, normas, CTA |
+| O ISQ | `/o-isq` e subpáginas | Quem somos, unidades (`/o-isq/unidades/<unidade>`), acreditações e laboratórios, Grupo ISQ, sustentabilidade, governança e transparência |
+| Insights | `/insights` e `/insights/<slug>` | Artigos técnicos, notícias, casos (filtro por tipo, setor e serviço) |
+| Contato | `/contato` | Formulário com assunto, serviço e unidade (pré-preenchidos quando vêm de uma página) |
+| Externos | — | Trabalhe conosco (TOTVS), Ouvidoria (contatoseguro), ISQ Academy |
+| Legais | `/privacidade`, `/cookies` | LGPD |
+
+Os endereços antigos (`/phased-array`, `/nr-13`, `/solucoes/...`) recebem **301** para os novos. A lista completa entra na Fase 4 do plano de transição.
+
+## 6. Jornadas
+
+| # | Quem | Ponto de partida | Caminho | Cliques até o objetivo |
+|---|---|---|---|---|
+| J1 | Engenheiro com uma necessidade técnica | Google: "inspeção NR-13 vaso de pressão" | Página do serviço → "Solicitar orçamento deste serviço" | **0 → 1** |
+| J2 | Comprador que sabe o serviço | Home | Megamenu Serviços → serviço → orçamento | **1 → 2** |
+| J3 | Gestor de um setor | Home | Setores → setor → serviço → orçamento | **2 → 3** |
+| J4 | Não sabe o nome do serviço | Home | Encontrar um serviço (filtro por setor, ativo ou norma) ou mapa de soluções → serviço | **2** |
+| J5 | Avaliando o ISQ como fornecedor | Home | Prova na home (números, clientes, acreditações) → O ISQ → Unidades / Acreditações → contato | **1 → 3** |
+| J6 | Profissional em busca de formação | Home | Serviços → Formação · ISQ Academy ↗ | **2** |
+| J7 | Candidato | Qualquer página | Faixa utilitária → Trabalhe conosco ↗ | **1** |
+
+```mermaid
+flowchart LR
+  G(["Google"]) --> SP["Página do serviço"]
+  H(["Home"]) --> MM["Megamenu Serviços"] --> SP
+  H --> ST["Setor"] --> SP
+  H --> F["Encontrar um serviço<br/>ou mapa de soluções"] --> SP
+  H --> P["Prova: números, clientes,<br/>acreditações, unidades"] --> U["Unidade"]
+  SP --> C[["Orçamento roteado<br/>(serviço + unidade)"]]
+  U --> C
+  ST --> C
+```
+
+## 7. Metas mensuráveis (para validar o Figma e o site pronto)
+
+| Meta | Atual (isqbrasil) | Alvo |
+|---|---|---|
+| Cliques da home até qualquer serviço | 2 | **1** |
+| Profundidade máxima de qualquer página | — | **3** |
+| Páginas de setor que levam a serviços | 0 de 11 | **todas** |
+| Páginas com H1 único | 98 de 344 | **100%** |
+| Links para páginas de exemplo/teste | sim | **0** |
+| Endereços antigos sem destino (404) | — | **0** (301 para todos) |
+| Rótulo do menu igual ao destino | não medido | **100%** (teste automático) |
+
+## 8. Decisões
+
+### Decididas na rodada 1 (03/12/2026)
+
+| # | Decisão |
+|---|---|
+| 1 | **Dois eixos cruzados**: Serviços × Setores, com links nos dois sentidos |
+| 2 | **Todo serviço no megamenu** (1 clique), com uma frase de uma linha sob cada linha de serviço (padrão HRD) |
+| 3 | **URL com a linha**: `/servicos/<linha>/<serviço>`; mudança de linha resolve-se com 301 |
+| 4 | As **6 linhas** vão ao produto e ao ISQ como **rascunho a validar** (a taxonomia final é deles) |
+| 5 | **"Encontrar um serviço"** entra na primeira versão, simples (busca e filtros no navegador) |
+
+### Em aberto
+
+1. Taxonomia canônica final (produto + ISQ).
+2. Lugar da ISQ Academy (linha de serviço, item próprio ou só link externo).
+3. Quantos setores entram no menu (Axess usa poucos, com subsetores; o Grupo ISQ usa 16).
+4. Composição e ordem da home (§9).
+5. Nome e lugar do blog, e o CMS para o Marketing publicar (§10).
+
+## 9. Home — composição proposta (rodada 2)
+
+A home responde, nesta ordem, às perguntas de quem chega: *o que o ISQ faz e para quem* → *posso confiar?* → *quão longe vai* → *onde está* → *está ativo?* → *como falo com alguém*. Cada seção é curta (divulgação em camadas, técnica do Hollyland) e leva a uma página mais profunda.
+
+| # | Seção | Conteúdo | Origem da decisão |
+|---|---|---|---|
+| 1 | **Cabeçalho** | Faixa utilitária + logo + megamenu (Serviços, Setores, O ISQ, Blog) + CTA | Tech lead (ponto 1) — feito |
+| 2 | **Hero** | H1 **"Delivering trust"** + frase de posicionamento (engenharia integrada, *one-stop shop*) + 2 CTAs (Encontrar um serviço · Falar com um especialista) + **faixa de 4 números com fonte** | Tech lead (pontos 7–9); Grupo ISQ já usa o H1; Hollyland (métrica + faixa de números) |
+| 3 | **Como podemos ajudar** | Dupla entrada: as 6 linhas de serviço (cards com a frase de uma linha) e os **setores em cards** | Decisões 1 e 2; tech lead (ponto 4, cards para segmentos) |
+| 4 | **Quem confia no ISQ** | Mural de logos de clientes | Kot, HRD e Priner colocam a prova logo no começo |
+| 5 | **Mapa de soluções** | Explorador por ativo: o *one-stop shop* em um olhar | Tech lead (ponto 6); estudo dos mapas |
+| 6 | **Por que o ISQ** | Os **6 valores em cards** + acreditações e laboratórios + 50 anos do grupo | Tech lead (ponto 4, cards para valores); brand book |
+| 7 | **Onde estamos** | Mapa de presença (Brasil + Grupo ISQ no mundo), unidade com foto | Tech lead (ponto 5); estudo dos mapas |
+| 8 | **Do blog** | 3 conteúdos recentes (artigo técnico, notícia, caso) | Pedido dos stakeholders; mostra que a empresa está ativa |
+| 9 | **Fale com um especialista** | CTA final + contato roteado por serviço/unidade | Jornadas J1–J5 |
+| 10 | **Rodapé** | Mapa do site completo (serviços, setores, O ISQ), Ouvidoria, canal de denúncia, LGPD, Grupo ISQ, redes | Priner, GMAC (compliance no rodapé) |
+
+O que **não** entra na home (vai para "O ISQ"): história, governança, equipe, sustentabilidade em detalhe.
+
+## 10. Blog e publicação pelo Marketing (rodada 2)
+
+**Pedido:** o blog é esperado pelos stakeholders, e o Marketing/Comunicação precisa publicar sem depender de desenvolvedor.
+
+**Fatos do site atual** (API do WordPress, 03/12/2026, uma requisição):
+- **180 posts**, com conteúdo em HTML limpo (sem marcação do Elementor) — migrar ou ler pela API é viável.
+- **O post mais recente é de 26/06/2025**: o blog está parado há cerca de 17 meses.
+- Muitos "posts" são, na verdade, **páginas de serviço** importadas em lote em 26/02/2024 (`/nr-13/`, `/analise-modal/`, `/avaliacao-ffs-api-579/`…). No site novo, elas viram páginas de serviço (`/servicos/<linha>/<serviço>`), e só os artigos de verdade vão para o blog.
+- Há post vazio (`/avaliacao-estrutural/`, 0 caracteres).
+
+**Opções de CMS** (a decidir depois de definido o que o Marketing edita e onde o site será hospedado):
+
+| Opção | Como funciona | A favor | Contra |
+|---|---|---|---|
+| **WordPress *headless*** | O Marketing continua no wp-admin; o Next.js lê os posts pela API e gera as páginas | Zero treinamento; os 180 posts já estão lá | Mantém o passivo de segurança e atualização do WordPress atual (ataques de senha, PHP 8.0 sem suporte); dois sistemas para manter |
+| **Payload CMS** (código aberto, em TypeScript) | Roda dentro do próprio Next.js, com painel em `/admin` e banco Postgres | Conteúdo tipado (princípio 4); um só sistema para blog, serviços, unidades e números; rascunho e aprovação; sem licença | Exige hospedagem com Node e banco; migração dos posts; treinamento |
+| **CMS como serviço** (Sanity, Contentful, Storyblok) | Painel hospedado pelo fornecedor | Editor maduro, sem servidor para manter | Custo por usuário/uso; dados com terceiros; dependência do fornecedor |
+| **CMS sobre o Git** (Keystatic, Decap) | Posts viram arquivos no repositório, editados por um painel | Gratuito, versionado | Fluxo de publicação pensado para desenvolvedores; cada post dispara um novo deploy |
