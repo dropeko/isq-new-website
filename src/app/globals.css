@@ -5,22 +5,27 @@
    Mapeia a paleta institucional + tipografia editorial.
    ============================================================= */
 @theme {
-  /* Cores institucionais */
-  --color-isq-navy: #0b1623;
-  --color-isq-navy-soft: #142235;
-  --color-isq-steel: #1f3a5f;
-  --color-isq-off: #dad7cf;
-  --color-isq-paper: #e3e0d8;
-  --color-isq-red: #d60000;
-  --color-isq-red-deep: #a60000;
-  --color-isq-grey: #9aa5b1;
-  --color-isq-grey-soft: #c8ced4;
-  --color-isq-mustard: #e8c547;
+  /* Cores institucionais — brand book oficial ISQ (ver memória isq-brandbook-real) */
+  --color-isq-red: #cb333b;        /* encarnado · Pantone 1797 — accent da marca */
+  --color-isq-red-deep: #a82a31;   /* vermelho em hover/press */
+  --color-isq-green: #329350;      /* Pantone 356C — SÓ sustentabilidade/ambiente */
+  --color-isq-ink: #17191c;        /* preto neutro — texto e superfícies escuras */
+  --color-isq-white: #ffffff;
+  --color-isq-grey: #9d9e9e;       /* Pantone Black 50% */
+  --color-isq-grey-soft: #d6d7d8;  /* cinza claro — hairlines/bordas */
+  --color-isq-off: #f5f5f3;        /* fundo claro quase-branco (neutro) */
+  --color-isq-paper: #ffffff;      /* superfícies/cards */
+
+  /* Legados mapeados p/ não quebrar componentes durante o reset clean */
+  --color-isq-navy: #17191c;       /* era navy → agora a tinta neutra escura */
+  --color-isq-navy-soft: #26292e;
+  --color-isq-steel: #5a5e63;      /* era azul-aço → cinza médio */
+  --color-isq-mustard: #9d9e9e;    /* fora da marca → neutralizado em cinza */
 
   /* Tipografia */
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
-  --font-display: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif; /* DIN-like (display/institucional) */
+  --font-serif: var(--font-display);                                /* reset: títulos sem serifa, em DIN-like */
+  --font-sans: "Carlito", ui-sans-serif, system-ui, sans-serif;     /* ≈ Calibri (corpo) */
 
   /* Easing motion */
   --ease-isq: cubic-bezier(0.22, 1, 0.36, 1);
@@ -106,62 +111,4 @@ html.lenis body {
   }
 }
 
-/* =============================================================
-   Cursor de inspeção (retículo) — ver InspectionCursor.tsx.
-   Só ativa quando o componente adiciona .has-reticle no <html>
-   (ponteiro fino + sem reduced-motion).
-   ============================================================= */
-html.has-reticle,
-html.has-reticle * {
-  cursor: none !important;
-}
-html.has-reticle input,
-html.has-reticle textarea,
-html.has-reticle select,
-html.has-reticle [contenteditable="true"] {
-  cursor: text !important;
-}
-
-.reticle {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  width: 44px;
-  height: 44px;
-  pointer-events: none;
-  color: #fff;
-  mix-blend-mode: difference; /* sempre visível em claro e escuro */
-  will-change: transform;
-}
-.reticle__inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform: scale(1);
-  transition:
-    transform 0.28s var(--ease-isq),
-    opacity 0.2s ease;
-}
-.reticle svg {
-  display: block;
-}
-.reticle__dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-}
-.reticle[data-state="hover"] .reticle__inner {
-  transform: scale(1.5);
-}
-.reticle[data-state="cta"] .reticle__inner {
-  transform: scale(1.85) rotate(45deg);
-}
-.reticle[data-state="hide"] .reticle__inner {
-  opacity: 0;
-}
+/* Cursor nativo (reset clean, 26/11) — retículo de inspeção removido. */

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Archivo, Carlito } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,21 +8,21 @@ import { routing, type Locale } from "@/i18n/routing";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import IntroScreen from "@/components/intro/IntroScreen";
-import InspectionCursor from "@/components/ui/InspectionCursor";
 import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
 import WebSiteJsonLd from "@/components/seo/WebSiteJsonLd";
 import { SITE_URL } from "@/lib/seo/site";
 
-const fraunces = Fraunces({
+// DIN-like (display/títulos) + Calibri-like (corpo) — ver brand book ISQ.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
-  axes: ["opsz", "SOFT"],
 });
 
-const inter = Inter({
+const carlito = Carlito({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -91,7 +91,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${fraunces.variable} ${inter.variable}`}
+      className={`${archivo.variable} ${carlito.variable}`}
       suppressHydrationWarning
     >
       <body>
@@ -101,7 +101,6 @@ export default async function LocaleLayout({
         >
           {locale === "en" ? "Skip to content" : locale === "es" ? "Saltar al contenido" : "Pular para o conteúdo"}
         </a>
-        <InspectionCursor />
         <OrganizationJsonLd />
         <WebSiteJsonLd />
         <NextIntlClientProvider locale={locale} messages={messages}>
@@ -109,7 +108,6 @@ export default async function LocaleLayout({
               em todas as animações (desliga transforms, mantém opacidade). */}
           <MotionConfig reducedMotion="user">
             <SmoothScrollProvider>
-              <IntroScreen />
               <Header />
               <main id="main">{children}</main>
               <Footer />
