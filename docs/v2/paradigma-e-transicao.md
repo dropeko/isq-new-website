@@ -24,7 +24,7 @@ O site novo **não é uma reforma do WordPress atual** (isqbrasil.com.br, Elemen
 
 | Camada | Escolha | Por quê |
 |---|---|---|
-| Framework | **Next.js 16** (App Router; o protótipo está na 15.5 e migra primeiro, porque o Payload 3.94 não aceita a 15.5) | Páginas geradas no servidor ou na compilação (SEO e velocidade), rotas por pasta, imagens e fontes otimizadas, internacionalização |
+| Framework | **Next.js 16.5** + **next-intl 4.16** (App Router; migrado da 15.5 em 03/12/2026, task 1498, porque o Payload 3.94 não aceita a 15.5) | Páginas geradas no servidor ou na compilação (SEO e velocidade), rotas por pasta, imagens e fontes otimizadas, internacionalização |
 | CMS | **Payload 3**, dentro do próprio Next.js (painel em `/admin`), com Postgres | Conteúdo tipado editado pelo Marketing, rascunho e aprovação, plugins oficiais de redirecionamento, SEO, busca e formulários |
 | Nuvem | **Vercel** (site) + **Postgres gerenciado** (Neon) + **Vercel Blob** (mídia) — proposta ao tech lead | Hospedagem da mesma empresa do Next.js; adaptadores oficiais do Payload para os três |
 | Linguagem | **TypeScript** (modo estrito) | Conteúdo, taxonomia e componentes tipados: um serviço sem setor ou uma unidade sem endereço viram erro de compilação, não página quebrada no ar |
