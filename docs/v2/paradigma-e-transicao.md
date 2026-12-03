@@ -60,7 +60,8 @@ Decidido em 03/12/2026 (rodada 3), depois das respostas da TI (Node.js + Postgre
 | Vermelho da marca | **`#CB333B`** (confirmado pelo Pedro) |
 | Fontes provisórias | Archivo (≈ DIN, títulos) + Carlito (≈ Calibri, corpo) até o Figma definir |
 | Estrutura (rodadas 1 a 3, 03/12/2026) | Dois eixos (Serviços × Setores), todo serviço no megamenu, URL `/servicos/<linha>/<serviço>`, home em 10 blocos, menu "Blog", tudo editável no CMS — detalhes em [arquitetura-de-informacao.md](./arquitetura-de-informacao.md) |
-| Taxonomia inicial | 4 linhas de serviço (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), ISQ Academy em área separada, 5 setores (Petróleo e Gás, Energia, Infraestruturas de Investigação, Construção Civil, Ambiente e Sustentabilidade) |
+| Taxonomia inicial | 4 linhas de serviço (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), ISQ Academy em área separada, 5 setores (Petróleo e Gás, Energia, Infraestrutura de Pesquisa, Construção Civil, Meio Ambiente e Sustentabilidade) |
+| Modelo de conteúdo (rodada 4) | Coleções e blocos únicos do Payload, idiomas por campo, papéis admin/técnico/marketing, plugins de redirecionamento e SEO, Postgres local em contêiner — detalhes em [arquitetura-de-informacao.md](./arquitetura-de-informacao.md) |
 | CMS e nuvem | Payload 3 + Postgres; Vercel + Neon + Vercel Blob (proposta ao tech lead); migração para Next.js 16 e next-intl 4 |
 | Formulário | Aviso de privacidade, consentimento e prazo de guarda (LGPD) |
 

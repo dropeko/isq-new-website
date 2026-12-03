@@ -61,7 +61,7 @@ Foram 351 requisições no total, em 26/11/2026. No isqbrasil.com.br, para não 
 
 ## 5. Proposta de mapa do site
 
-> **Taxonomia inicial decidida em 03/12/2026 (rodada 3):** as **4 linhas de serviço** do site atual (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), a **ISQ Academy numa área separada** do megamenu e **5 setores** (Petróleo e Gás, Energia, Infraestruturas de Investigação, Construção Civil, Ambiente e Sustentabilidade). Substitui a proposta de 6 linhas de 26/11. Falta mapear os 41 serviços publicados nas 4 linhas e conferir com o ISQ.
+> **Taxonomia inicial decidida em 03/12/2026 (rodada 3):** as **4 linhas de serviço** do site atual (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), a **ISQ Academy numa área separada** do megamenu e **5 setores** (Petróleo e Gás, Energia, Infraestrutura de Pesquisa, Construção Civil, Meio Ambiente e Sustentabilidade — nomes adaptados ao português do Brasil na rodada 4). Substitui a proposta de 6 linhas de 26/11. Falta mapear os 41 serviços publicados nas 4 linhas e conferir com o ISQ.
 
 ```mermaid
 flowchart TB
@@ -86,7 +86,7 @@ flowchart TB
 
   subgraph SET["Setores"]
     T0["Todos os setores<br/>+ mapa de soluções"]
-    T1["Petróleo e Gás · Energia ·<br/>Infraestruturas de Investigação ·<br/>Construção Civil ·<br/>Ambiente e Sustentabilidade"]
+    T1["Petróleo e Gás · Energia ·<br/>Infraestrutura de Pesquisa ·<br/>Construção Civil ·<br/>Meio Ambiente e Sustentabilidade"]
   end
 
   subgraph ISQ["O ISQ"]
@@ -207,10 +207,22 @@ flowchart LR
 | 20 | **ISQ Academy** numa área separada do megamenu, apontando para o site atual da Academy até existir página própria |
 | 21 | **Formulário com LGPD**: aviso de privacidade com link, caixa de consentimento, coleta mínima e prazo de guarda definido pelo comercial (não há regra interna, mas a lei vale) |
 
+### Decididas na rodada 4 (03/12/2026) — modelo de conteúdo
+
+| # | Decisão |
+|---|---|
+| 23 | **Coleções** do Payload: `unidades`, `linhas-de-servico`, `servicos`, `setores`, `posts` (tipo artigo, notícia ou caso), `clientes`, `midia` (Vercel Blob) e `usuarios`. **Blocos únicos** (*globals*): `indicadores` (cada número com valor, rótulo, fonte e data), `valores` (os 6 cards) e `contato` (telefones, e-mails e destinos dos leads) |
+| 24 | **Idiomas** pela localização nativa do Payload, por campo: pt (padrão), en e es; texto sem tradução aparece em português |
+| 25 | **Papéis**: admin (tudo); técnico (aprova serviços e setores); marketing (publica direto blog, notícias, casos, unidades, indicadores e clientes; em serviços e setores, só rascunho) |
+| 26 | Plugins oficiais **`plugin-redirects`** (301 das URLs antigas e de slugs que mudarem, sem deploy) e **`plugin-seo`** (título e descrição por página) |
+| 27 | Nomes em **português do Brasil**: "Infraestrutura de Pesquisa" e "Meio Ambiente e Sustentabilidade" |
+| 28 | Ordem técnica: (1) Next.js 16 + next-intl 4, sem mudança visual → (2) Payload + Postgres → (3) coleções → (4) dados iniciais, incluindo a importação dos 180 posts — cada passo com build verde e commit próprio |
+| 29 | Postgres local em contêiner até o Neon ser provisionado |
+
 ### Em aberto
 
 1. Mapear os 41 serviços publicados nas 4 linhas e conferir com o ISQ.
-2. Modelo de conteúdo (coleções do Payload) — rodada 4.
+2. Relações entre as coleções e o ambiente em contêiner — rodada 5.
 3. Visual de tudo — depende do **Figma**.
 
 ## 9. Home — composição proposta (rodada 2)
