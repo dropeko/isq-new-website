@@ -39,7 +39,6 @@ export default function ContactFormModal({ open, onOpenChange }: ContactFormModa
       // Mock: simula latência de rede. Trocar por fetch real quando o
       // endpoint estiver disponível.
       await new Promise((r) => setTimeout(r, 900));
-      // eslint-disable-next-line no-console
       console.info("[contact] payload", data);
       setStatus("success");
     } catch {

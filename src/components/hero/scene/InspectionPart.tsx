@@ -61,6 +61,7 @@ export default function InspectionPart() {
   const wireMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
+        // eslint-disable-next-line react-hooks/refs -- cena WebGL da v1, que sai na Fase 2: os uniforms do three.js vivem num ref de propósito e o material é criado uma única vez.
         uniforms: wireUniforms.current,
         vertexShader: WIRE_VERT,
         fragmentShader: WIRE_FRAG,

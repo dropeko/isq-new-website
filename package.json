@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "dev:container": "next dev --hostname 0.0.0.0",
+    "dev": "next dev",
+    "dev:container": "next dev --webpack --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,8 +18,8 @@
     "gsap": "^3.12.5",
     "lenis": "^1.1.20",
     "motion": "^12.0.0",
-    "next": "^15.1.0",
-    "next-intl": "^3.26.0",
+    "next": "^16.5.0",
+    "next-intl": "^4.16.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.171.0"
@@ -31,7 +31,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.171.0",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.1.0",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0"
   }

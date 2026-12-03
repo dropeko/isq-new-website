@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // na Vercel e no npm run build comum o build segue o padrão.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   images: {
+    // O Next.js 16 só aceita as qualidades listadas aqui; o HeroVisual usa 85.
+    qualities: [75, 85],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "images.pexels.com" },
