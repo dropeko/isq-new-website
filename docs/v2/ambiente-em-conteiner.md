@@ -90,5 +90,17 @@ O mesmo `compose.yaml` funciona com `docker compose` no Docker Desktop.
 Custo da verificação por intervalo: o contêiner do site fica em **~14% de CPU em repouso** e ~1,1 GB de memória (o banco, ~0,5% e 21 MB).
 
 **Consequências:**
-- O script `dev:container` usa o **webpack** (`next dev` sem `--turbopack`). No **Next.js 16** o Turbopack vira o padrão do `next dev`, então o script vai precisar de `--webpack` na migração (passo 1).
-- Se os 3 a 5 s incomodarem no trabalho de interface, a saída é a opção (b) da decisão Q33: o repositório dentro do sistema de arquivos do WSL, onde os eventos de arquivo funcionam e o Turbopack volta a valer.
+- O script `dev:container` usa o **webpack**. No Next.js 16 o Turbopack é o padrão do `next dev`, por isso o script passou a ter `--webpack` na migração (task 1498).
+- O repositório **não** vai para o sistema de arquivos do WSL (decisão Q37, 03/12/2026).
+
+### Depois da migração para o Next.js 16.5 (task 1498, 03/12/2026)
+
+| O que | Next.js 15.5 | Next.js 16.5 |
+|---|---|---|
+| Recarga após editar no Windows | 3 a 5 s | **0,9 a 1,3 s** (a primeira, 10,7 s) |
+| Primeira compilação da home | 9 a 20 s | 31 s |
+| Requisição aquecida | 0,3 a 0,5 s | 0,7 a 1,2 s |
+| CPU / memória do contêiner do site | ~14% em repouso / ~1,1 GB | 21 a 41% logo após compilar / ~2 GB |
+| Rotas | `/`, `/en`, `/es` 200 | `/`, `/en`, `/es` 200; `/pt` → 307 para `/` (proxy); página inexistente → 404 |
+| Build da imagem de produção | 131 s, 317 MB (webpack) | **67 s, 284 MB** (o `next build` agora usa o Turbopack) |
+| Produção (perfil `prod`) | pronta em 66 ms; rotas em 0,03 a 0,12 s | pronta na hora; rotas em 0,04 a 0,19 s; proxy e 404 ok; sem root |
