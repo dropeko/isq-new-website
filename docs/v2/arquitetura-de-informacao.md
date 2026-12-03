@@ -1,6 +1,6 @@
 # Arquitetura de informação e jornada — site novo ISQ Brasil
 
-> Data: 26/11/2026, atualizado em 03/12/2026. Status: **rodada 1 decidida** (eixos, megamenu, URLs, rascunho das linhas, busca de serviços); home e blog em discussão na rodada 2.
+> Data: 26/11/2026, atualizado em 03/12/2026. Status: **rodadas 1 e 2 decididas**; pendências dependem do produto (taxonomia), da TI (hospedagem → CMS) e do Figma.
 > Contexto: [paradigma-e-transicao.md](./paradigma-e-transicao.md) · [estudo-mapas.md](./estudo-mapas.md).
 
 **Objetivo:** que os serviços e as soluções do ISQ fiquem **à mostra** e com **acesso fácil**, comparando como os sites de referência organizam suas páginas e escolhendo a melhor jornada para o contexto do ISQ Brasil.
@@ -186,13 +186,22 @@ flowchart LR
 | 4 | As **6 linhas** vão ao produto e ao ISQ como **rascunho a validar** (a taxonomia final é deles) |
 | 5 | **"Encontrar um serviço"** entra na primeira versão, simples (busca e filtros no navegador) |
 
-### Em aberto
+### Decididas na rodada 2 (03/12/2026)
 
-1. Taxonomia canônica final (produto + ISQ).
-2. Lugar da ISQ Academy (linha de serviço, item próprio ou só link externo).
-3. Quantos setores entram no menu (Axess usa poucos, com subsetores; o Grupo ISQ usa 16).
-4. Composição e ordem da home (§9).
-5. Nome e lugar do blog, e o CMS para o Marketing publicar (§10).
+| # | Decisão |
+|---|---|
+| 8 | **Ordem da home** em 10 blocos (§9) é a base para o Figma |
+| 9 | **Valores** (6 cards) na home, no bloco "Por que o ISQ", e também em "O ISQ" |
+| 10 | O item de menu se chama **Blog** (`/blog`), com filtros por tipo (artigos técnicos, notícias, casos), setor e serviço — substitui "Insights" |
+| 11 | **Tudo o que é conteúdo é editável no CMS** pelo Marketing; serviços e setores com rascunho e aprovação técnica |
+| 12 | A **hospedagem** (Node.js + Postgres? onde?) vai à TI antes da escolha do CMS |
+
+### Em aberto (dependem de terceiros)
+
+1. Taxonomia canônica final — **produto + ISQ**.
+2. Lugar da ISQ Academy e quantos setores entram no menu — dependem da taxonomia.
+3. CMS — depende da resposta da **TI** (§10).
+4. Visual de tudo — depende do **Figma**.
 
 ## 9. Home — composição proposta (rodada 2)
 
