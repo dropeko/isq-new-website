@@ -1,0 +1,8 @@
+# Arquivos lidos dentro de contêiner Linux ficam sempre com quebra de linha LF.
+# Com core.autocrlf=true no Windows, um script com CRLF derruba o contêiner na
+# inicialização (aconteceu com o entrypoint.sh dos isq-apps em 07/2026).
+*.sh text eol=lf
+Dockerfile text eol=lf
+compose.yaml text eol=lf
+.dockerignore text eol=lf
+.env.example text eol=lf

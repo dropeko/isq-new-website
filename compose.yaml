@@ -1,0 +1,64 @@
+# Ambiente do site novo ISQ Brasil em contêiner (Podman ou Docker).
+# Como usar: docs/v2/ambiente-em-conteiner.md
+#
+#   podman compose up                      → site (desenvolvimento) + Postgres
+#   podman compose --profile prod up       → também o build de produção, na porta 3001
+#
+# As senhas abaixo valem só para o banco local; nada aqui vai para a nuvem.
+
+name: isq-site
+
+services:
+  db:
+    image: docker.io/library/postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: isq_site
+      POSTGRES_USER: isq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-isq_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U isq -d isq_site"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build:
+      context: .
+      target: dev
+    environment:
+      # O Windows não avisa a VM quando um arquivo muda: o Next.js (webpack) verifica
+      # os arquivos a cada 1000 ms. Com "true", o intervalo padrão deixava a recarga em 4 a 12 s.
+      WATCHPACK_POLLING: "1000"
+      DATABASE_URL: postgres://isq:${POSTGRES_PASSWORD:-isq_local}@db:5432/isq_site
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      # node_modules e .next do Linux ficam em volumes próprios, separados dos do Windows.
+      - web-node-modules:/app/node_modules
+      - web-next:/app/.next
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web-prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: runner
+    environment:
+      DATABASE_URL: postgres://isq:${POSTGRES_PASSWORD:-isq_local}@db:5432/isq_site
+    ports:
+      - "3001:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  web-node-modules:
+  web-next:
