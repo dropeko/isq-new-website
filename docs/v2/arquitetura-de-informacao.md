@@ -1,6 +1,6 @@
 # Arquitetura de informação e jornada — site novo ISQ Brasil
 
-> Data: 26/11/2026, atualizado em 03/12/2026. Status: **rodadas 1 e 2 decididas**; pendências dependem do produto (taxonomia), da TI (hospedagem → CMS) e do Figma.
+> Data: 26/11/2026, atualizado em 03/12/2026. Status: **rodadas 1 a 3 decididas** (estrutura, home, blog, CMS, nuvem, linhas e setores); falta o modelo de conteúdo (rodada 4) e o Figma.
 > Contexto: [paradigma-e-transicao.md](./paradigma-e-transicao.md) · [estudo-mapas.md](./estudo-mapas.md).
 
 **Objetivo:** que os serviços e as soluções do ISQ fiquem **à mostra** e com **acesso fácil**, comparando como os sites de referência organizam suas páginas e escolhendo a melhor jornada para o contexto do ISQ Brasil.
@@ -61,7 +61,7 @@ Foram 351 requisições no total, em 26/11/2026. No isqbrasil.com.br, para não 
 
 ## 5. Proposta de mapa do site
 
-> A taxonomia de serviços abaixo é uma **proposta de trabalho** montada a partir dos 41 serviços publicados hoje e das linhas do Grupo ISQ. A taxonomia canônica é decisão de produto e do ISQ.
+> **Taxonomia inicial decidida em 03/12/2026 (rodada 3):** as **4 linhas de serviço** do site atual (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), a **ISQ Academy numa área separada** do megamenu e **5 setores** (Petróleo e Gás, Energia, Infraestruturas de Investigação, Construção Civil, Ambiente e Sustentabilidade). Substitui a proposta de 6 linhas de 26/11. Falta mapear os 41 serviços publicados nas 4 linhas e conferir com o ISQ.
 
 ```mermaid
 flowchart TB
@@ -75,18 +75,18 @@ flowchart TB
 
   subgraph SERV["Serviços"]
     S0["Todos os serviços<br/>+ Encontrar um serviço"]
-    S1["Inspeção"]
-    S2["Ensaios<br/>(END e laboratório)"]
-    S3["Engenharia e integridade"]
-    S4["Conformidade normativa (NR)"]
-    S5["Inovação e tecnologia"]
-    S6["Formação · ISQ Academy"]
+    S1["Inspeções e Testes"]
+    S2["Engenharia e Consultoria"]
+    S3["Normas Regulamentadoras"]
+    S4["Inovação e P&D"]
     SX["Página do serviço<br/>/servicos/linha/serviço"]
   end
 
+  ACAD["ISQ Academy ↗<br/>(área separada do megamenu)"]
+
   subgraph SET["Setores"]
     T0["Todos os setores<br/>+ mapa de soluções"]
-    T1["Setor<br/>/setores/setor"]
+    T1["Petróleo e Gás · Energia ·<br/>Infraestruturas de Investigação ·<br/>Construção Civil ·<br/>Ambiente e Sustentabilidade"]
   end
 
   subgraph ISQ["O ISQ"]
@@ -108,8 +108,9 @@ flowchart TB
 
   HOME --> SERV & SET & ISQ & INS
   HOME -.-> UTIL
-  S0 --> S1 & S2 & S3 & S4 & S5 & S6
-  S1 & S2 & S3 & S4 & S5 --> SX
+  HOME -.-> ACAD
+  S0 --> S1 & S2 & S3 & S4
+  S1 & S2 & S3 & S4 --> SX
   T0 --> T1
   T1 <-->|serviços do setor| SX
   SX -->|unidade que atende| I2
@@ -147,7 +148,7 @@ Os endereços antigos (`/phased-array`, `/nr-13`, `/solucoes/...`) recebem **301
 | J3 | Gestor de um setor | Home | Setores → setor → serviço → orçamento | **2 → 3** |
 | J4 | Não sabe o nome do serviço | Home | Encontrar um serviço (filtro por setor, ativo ou norma) ou mapa de soluções → serviço | **2** |
 | J5 | Avaliando o ISQ como fornecedor | Home | Prova na home (números, clientes, acreditações) → O ISQ → Unidades / Acreditações → contato | **1 → 3** |
-| J6 | Profissional em busca de formação | Home | Serviços → Formação · ISQ Academy ↗ | **2** |
+| J6 | Profissional em busca de formação | Home | Megamenu → área ISQ Academy ↗ | **1** |
 | J7 | Candidato | Qualquer página | Faixa utilitária → Trabalhe conosco ↗ | **1** |
 
 ```mermaid
@@ -196,12 +197,21 @@ flowchart LR
 | 11 | **Tudo o que é conteúdo é editável no CMS** pelo Marketing; serviços e setores com rascunho e aprovação técnica |
 | 12 | A **hospedagem** (Node.js + Postgres? onde?) vai à TI antes da escolha do CMS |
 
-### Em aberto (dependem de terceiros)
+### Decididas na rodada 3 (03/12/2026)
 
-1. Taxonomia canônica final — **produto + ISQ**.
-2. Lugar da ISQ Academy e quantos setores entram no menu — dependem da taxonomia.
-3. CMS — depende da resposta da **TI** (§10).
-4. Visual de tudo — depende do **Figma**.
+| # | Decisão |
+|---|---|
+| 17 | **CMS: Payload 3**, dentro do próprio Next.js, com Postgres. Exige migrar o projeto para **Next.js 16 e next-intl 4** (o Payload 3.94 não aceita o Next 15.5), o primeiro passo técnico |
+| 18 | **Nuvem** (resposta da TI): proposta ao tech lead — **Vercel** (site), **Postgres gerenciado** (Neon) e **Vercel Blob** (mídia do CMS). Domínio e SSL ficam com o tech lead de desenvolvimento do ISQ Brasil |
+| 19 | **4 linhas de serviço** (as do site atual) e **5 setores** (ver §5) |
+| 20 | **ISQ Academy** numa área separada do megamenu, apontando para o site atual da Academy até existir página própria |
+| 21 | **Formulário com LGPD**: aviso de privacidade com link, caixa de consentimento, coleta mínima e prazo de guarda definido pelo comercial (não há regra interna, mas a lei vale) |
+
+### Em aberto
+
+1. Mapear os 41 serviços publicados nas 4 linhas e conferir com o ISQ.
+2. Modelo de conteúdo (coleções do Payload) — rodada 4.
+3. Visual de tudo — depende do **Figma**.
 
 ## 9. Home — composição proposta (rodada 2)
 
@@ -232,7 +242,7 @@ O que **não** entra na home (vai para "O ISQ"): história, governança, equipe,
 - Muitos "posts" são, na verdade, **páginas de serviço** importadas em lote em 26/02/2024 (`/nr-13/`, `/analise-modal/`, `/avaliacao-ffs-api-579/`…). No site novo, elas viram páginas de serviço (`/servicos/<linha>/<serviço>`), e só os artigos de verdade vão para o blog.
 - Há post vazio (`/avaliacao-estrutural/`, 0 caracteres).
 
-**Opções de CMS** (a decidir depois de definido o que o Marketing edita e onde o site será hospedado):
+**Decisão (03/12/2026, rodada 3): Payload CMS**, depois que a TI liberou Node.js + Postgres em nuvem e sem exigência interna de LGPD para os leads. Comparação que embasou a escolha:
 
 | Opção | Como funciona | A favor | Contra |
 |---|---|---|---|

@@ -24,13 +24,15 @@ O site novo **não é uma reforma do WordPress atual** (isqbrasil.com.br, Elemen
 
 | Camada | Escolha | Por quê |
 |---|---|---|
-| Framework | **Next.js** (App Router; hoje 15.5) | Páginas geradas no servidor ou na compilação (SEO e velocidade), rotas por pasta, imagens e fontes otimizadas, internacionalização |
+| Framework | **Next.js 16** (App Router; o protótipo está na 15.5 e migra primeiro, porque o Payload 3.94 não aceita a 15.5) | Páginas geradas no servidor ou na compilação (SEO e velocidade), rotas por pasta, imagens e fontes otimizadas, internacionalização |
+| CMS | **Payload 3**, dentro do próprio Next.js (painel em `/admin`), com Postgres | Conteúdo tipado editado pelo Marketing, rascunho e aprovação, plugins oficiais de redirecionamento, SEO, busca e formulários |
+| Nuvem | **Vercel** (site) + **Postgres gerenciado** (Neon) + **Vercel Blob** (mídia) — proposta ao tech lead | Hospedagem da mesma empresa do Next.js; adaptadores oficiais do Payload para os três |
 | Linguagem | **TypeScript** (modo estrito) | Conteúdo, taxonomia e componentes tipados: um serviço sem setor ou uma unidade sem endereço viram erro de compilação, não página quebrada no ar |
 | UI | React 19 + Tailwind CSS v4 | Componentes reutilizáveis e tokens da marca num só lugar (`@theme`) |
 | Idiomas | next-intl (pt, en, es) | URLs por idioma e textos fora do código |
 | Movimento | CSS e Motion para a interface; vídeos curtos gerados com HyperFrames quando o Figma pedir peças animadas | Mantém o princípio 6 (movimento contido) e o orçamento de desempenho |
 
-O que continua fora do Next.js por decisão a tomar: o CMS do blog (migrar ou WordPress *headless*), o formulário (integração Ploomes) e a hospedagem.
+Decidido em 03/12/2026 (rodada 3), depois das respostas da TI (Node.js + Postgres em nuvem; domínio e SSL com o tech lead de desenvolvimento do ISQ Brasil; sem exigência interna de LGPD). Segue em aberto a integração do formulário com o Ploomes.
 
 ## 2. Paradigma v2 — os princípios
 
@@ -57,6 +59,10 @@ O que continua fora do Next.js por decisão a tomar: o CMS do blog (migrar ou Wo
 | Ordem | Fundação (design system + header) primeiro — **feita**, ainda não commitada |
 | Vermelho da marca | **`#CB333B`** (confirmado pelo Pedro) |
 | Fontes provisórias | Archivo (≈ DIN, títulos) + Carlito (≈ Calibri, corpo) até o Figma definir |
+| Estrutura (rodadas 1 a 3, 03/12/2026) | Dois eixos (Serviços × Setores), todo serviço no megamenu, URL `/servicos/<linha>/<serviço>`, home em 10 blocos, menu "Blog", tudo editável no CMS — detalhes em [arquitetura-de-informacao.md](./arquitetura-de-informacao.md) |
+| Taxonomia inicial | 4 linhas de serviço (Inspeções e Testes, Engenharia e Consultoria, Normas Regulamentadoras, Inovação e P&D), ISQ Academy em área separada, 5 setores (Petróleo e Gás, Energia, Infraestruturas de Investigação, Construção Civil, Ambiente e Sustentabilidade) |
+| CMS e nuvem | Payload 3 + Postgres; Vercel + Neon + Vercel Blob (proposta ao tech lead); migração para Next.js 16 e next-intl 4 |
+| Formulário | Aviso de privacidade, consentimento e prazo de guarda (LGPD) |
 
 ## 4. Fatos de marca levantados
 
@@ -179,11 +185,11 @@ O Pedro trabalha na `main`. Como a v2 vai conviver por semanas com a v1, a recom
 |---|---|---|---|
 | 1 | Fonte final (DIN licenciada, D-DIN, ou Inter/Open Sans) | Design + C&I do ISQ | Tokens, licença, peso |
 | 2 | Vermelho do logo (`#CB333B` do token × `#D60000` dos arquivos) | Design | Consistência visual |
-| 3 | **Taxonomia canônica** de setores e serviços (hoje há três versões — ver estudo dos mapas) | Produto + ISQ | Menu, cards, mapas, URLs, SEO |
+| 3 | ~~Taxonomia canônica~~ — **decidida em 03/12**: 4 linhas + Academy separada + 5 setores; falta mapear os 41 serviços nas linhas | Produto + ISQ | Menu, cards, mapas, URLs, SEO |
 | 4 | Escopo do mapa de presença (só Brasil × Brasil + Grupo ISQ no mundo) | Produto | Dados, desenho |
 | 5 | Conceito do mapa de soluções | Design + produto | Ilustração, dados |
-| 6 | Blog/notícias: migrar × WordPress headless | Produto + TI | Arquitetura, operação |
-| 7 | Hospedagem da v2 (Vercel × hospedagem atual × outra) | TI | Virada, custo |
+| 6 | ~~Blog/notícias: migrar × WordPress headless~~ — **decidido em 03/12**: Payload CMS; os 180 posts migram (separando páginas de serviço de artigos) | Produto + TI | Arquitetura, operação |
+| 7 | ~~Hospedagem da v2~~ — **nuvem** (TI, 03/12); proposta Vercel + Neon + Vercel Blob ao tech lead | TI / tech lead | Virada, custo |
 | 8 | Rolagem suave (Lenis) fica ou sai | Design | Acessibilidade |
 | 9 | Branch de integração `v2` ou PRs direto na `main` | Pedro | Fluxo |
 
