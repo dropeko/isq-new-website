@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   // Só a imagem de produção em contêiner (Dockerfile, alvo runner) define NEXT_OUTPUT;
   // na Vercel e no npm run build comum o build segue o padrão.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
+  experimental: {
+    // O next dev mantém um AGENTS.md com regras para agentes de IA (mantidas) e,
+    // por padrão, um bloco pedindo para seguir lembretes de upgrade da CLI.
+    // Atualizações de versão entram pelo backlog, não pela CLI (decisão Q39).
+    agentUpgrade: false,
+  },
   images: {
     // O Next.js 16 só aceita as qualidades listadas aqui; o HeroVisual usa 85.
     qualities: [75, 85],
